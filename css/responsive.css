@@ -1,0 +1,88 @@
+@media screen and (max-width : 600px) {
+
+    #window {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 70px;
+        bottom: 80px;
+        transform: none;
+        width: 100%;
+        height: 80%;
+    }
+
+    #windowBody {
+        padding: 20px;
+    }
+
+    #homeSection {
+        flex-direction: column;
+    }
+
+    #skillSubtitle {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    #cardRecto img,
+    #cardVerso img {
+        width: 80%;
+    }
+
+    #taskBar {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 96%;
+        border-radius: 0;
+        gap: 18px;
+    }
+
+    .dockIcon img {
+        height: 28px;
+    }
+
+    #contactSection div {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    #contactSection form {
+        width: 80%;
+    }
+
+        #profileSection {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .timeline-container::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 60px;
+    }
+
+    .timeline-item::before {
+        left: 12px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-content {
+        padding: 15px;
+    }
+
+    .tlDate {
+        font-size: 10px;
+    }
+
+    .tlEvent {
+        font-size: 14px;
+    }
+}
