@@ -54,7 +54,7 @@
         width: 80%;
     }
 
-        #profileSection {
+    #profileSection {
         flex-direction: column;
         gap: 30px;
         align-items: center;

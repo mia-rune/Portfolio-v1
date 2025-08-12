@@ -6,9 +6,7 @@ const toggleBtn = document.getElementById("toggle")
 const flipCard = document.getElementById('flipCard');
 const techBtn = document.getElementById('techBtn');
 const othersBtn = document.getElementById('othersBtn');
-const slides = document.querySelectorAll('.mySlides');
-const prev = document.querySelector('.prev');
-const next = document.querySelector('.next');
+const swiperButtons = document.querySelectorAll('.swiper-button-next, .swiper-button-prev');
 
 const closeSound = new Audio("assets/sounds/sound-3.mp3");
 const openSound = new Audio("assets/sounds/sound-1.mp3");
@@ -17,12 +15,6 @@ const slideSound = new Audio("assets/sounds/short-ui-sound.mp3");
 
 let isDragging = false;
 let offsetX, offsetY;
-let hoveringSlide = null
-
-let isToTarget = true;
-let interval;
-let frame = 0;
-let slideIndex = 1;
 
 const windowTitle = document.getElementById("windowTitle");
 const sections = ["home", "profile", "projects", "skills", "contact"];
@@ -34,53 +26,48 @@ const sectionElements = {
   contact: document.getElementById("contactSection"),
 };
 
+//SWIPER
+const swiper = new Swiper('.mySwiper', {
+  // Paramètres de base
+  slidesPerView: 1,
+  spaceBetween: 30,
+  loop: true,
 
-// ---- CAROUSEL ----
-showSlides(slideIndex);
+  // Boutons de navigation
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
 
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
+  // Effets
+  effect: 'slide', // 'fade', 'cube', 'coverflow', 'flip'
 
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
+  // Responsive
+  breakpoints: {
+    640: {
+      slidesPerView: 1,
+      spaceBetween: 20,
+    },
+    768: {
+      slidesPerView: 1,
+      spaceBetween: 30,
+    },
+  },
+});
 
-function showSlides(n) {
-  if (n > slides.length) { slideIndex = 1 }
-  if (n < 1) { slideIndex = slides.length }
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowLeft') {
+    swiper.slidePrev();
+  } else if (e.key === 'ArrowRight') {
+    swiper.slideNext();
   }
-  slides[slideIndex - 1].style.display = "block";
-}
-
-prev.addEventListener("click", () => {
-  plusSlides(-1);
-  slideSound.play();
-});
-next.addEventListener("click", () => {
-  plusSlides(1)
-  slideSound.play()
 });
 
-// ---- hover au dessus de chaque slide ----
-slides.forEach(slide => {
-  slide.addEventListener('mouseenter', () => {
-    if (hoveringSlide) {
-      hoveringSlide.classList.remove('hovering');
-    }
-    slide.classList.add('hovering');
-    hoveringSlide = slide;
-  });
-
-  slide.addEventListener('mouseleave', () => {
-    slide.classList.remove('hovering');
-    hoveringSlide = null;
-  });
+swiperButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        slideSound.play();
+    });
 });
-
-
 
 // ---- FLIP CARD ----
 function showTech() {
@@ -100,13 +87,10 @@ function showOthers() {
 techBtn.addEventListener('click', showTech);
 othersBtn.addEventListener('click', showOthers);
 
-
-
 // ---- TOGGLE LANGUAGE BTN -----
 toggleBtn.addEventListener("click", () => {
   toggleSound.play()
 })
-
 
 
 // ---- DRAG WINDOW ----
@@ -129,7 +113,6 @@ document.addEventListener("mouseup", () => {
 });
 
 
-
 // ---- OPEN WINDOW + ACTIVE ICON ----
 dockIcons.forEach((icon, index) => {
   icon.addEventListener("click", () => {
@@ -146,7 +129,6 @@ dockIcons.forEach((icon, index) => {
 });
 
 
-
 // ---- CLOSE WINDOW ----
 closeBtn.addEventListener("click", () => {
   windowEl.classList.add('hidden')
@@ -155,53 +137,14 @@ closeBtn.addEventListener("click", () => {
 })
 
 
-
 // ---- SCRAMBLE TEXT ----
-function startScrambleCycle() {
-  const from = isToTarget ? "Maurine" : "Mia_rune";
-  const to = isToTarget ? "Mia_rune" : "Maurine";
-  scramble(from, to);
-  isToTarget = !isToTarget;
-}
-
-function scramble(from, to) {
-  const chars = "maurine_";
-  const nameElement = document.getElementById("scramble");
-  let output = "";
-  let queue = [];
-  frame = 0;
-  for (let i = 0; i < to.length; i++) {
-    const fromChar = from[i] || "";
-    const toChar = to[i] || "";
-    const start = Math.floor(Math.random() * 40);
-    const end = start + Math.floor(Math.random() * 40);
-    queue.push({ fromChar, toChar, start, end, char: "" });
-  }
-  cancelAnimationFrame(interval);
-  function update() {
-    output = "";
-    let complete = 0;
-    queue.forEach((item) => {
-      if (frame >= item.end) {
-        output += item.toChar;
-        complete++;
-      } else if (frame >= item.start) {
-        if (!item.char || Math.random() < 0.30) {
-          item.char = chars[Math.floor(Math.random() * chars.length)];
-        }
-        output += `<span class="glitch">${item.char}</span>`;
-      } else {
-        output += item.fromChar;
-      }
-    });
-    nameElement.innerHTML = output;
-    if (complete < queue.length) {
-      interval = requestAnimationFrame(update);
-    } else {
-      setTimeout(startScrambleCycle, 1500);
-    }
-    frame++;
-  }
-  update();
-}
-startScrambleCycle();
+new TypeIt("#scramble", {
+  strings: ["aurine_", "ia_rune"],
+  speed: 80,
+  breakLines: false,
+  loop: true,
+  loopDelay: 1500,
+  deleteSpeed: 50,
+  cursor: false,
+})
+.go();
